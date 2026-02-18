@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPost - Theme Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            max-width: 250px;
+        }
+        
+        .theme-switcher h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.2em;
+            color: #333;
+        }
+        
+        .theme-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .theme-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .theme-btn.current { background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%); color: white; }
+        .theme-btn.minimal { background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); border: 2px solid #333; }
+        .theme-btn.sunset { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); color: white; }
+        .theme-btn.green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+        .theme-btn.dark { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher Panel -->
+    <div class="theme-switcher">
+        <h3>🎨 Theme Demo</h3>
+        <button class="theme-btn current active" onclick="switchTheme('current')">Current (Purple-Blue)</button>
+        <button class="theme-btn minimal" onclick="switchTheme('minimal')">Minimalist B&W</button>
+        <button class="theme-btn sunset" onclick="switchTheme('sunset')">Warm Sunset</button>
+        <button class="theme-btn green" onclick="switchTheme('green')">Tech Green</button>
+        <button class="theme-btn dark" onclick="switchTheme('dark')">Bold Dark Mode</button>
+    </div>
+
+    <!-- Website Content (same as index.html) -->
+    <header class="hero">
+        <h1>Text a post. We handle the rest.</h1>
+        <p class="subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</p>
+        <div class="cta-group">
+            <button class="cta-primary">Try it free</button>
+            <button class="cta-secondary">See how it works →</button>
+        </div>
+        <p class="trust-badge">✓ No credit card • ✓ 14-day free trial • ✓ Cancel anytime</p>
+    </header>
+
+    <section class="problem">
+        <h2>Social media shouldn't feel like a second job</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <span class="problem-icon">🤯</span>
+                <h3>Too many dashboards</h3>
+                <p>Buffer, Hootsuite, Later... each with 47 buttons you'll never use.</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">⏰</span>
+                <h3>Takes forever</h3>
+                <p>Upload image, crop it 3 times, write caption, schedule, repeat for each platform.</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">💸</span>
+                <h3>Expensive overkill</h3>
+                <p>$50/month for enterprise analytics you don't need as a solo business.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <h2>One text. All platforms. Done.</h2>
+        <div class="how-it-works">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Text us your post</h3>
+                    <p>"Just launched a new product! Here's why it matters..." + a photo</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>We format & optimize it</h3>
+                    <p>Right size for each platform. Hashtags. Best time to post. Done automatically.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Goes live everywhere</h3>
+                    <p>Twitter, Instagram, Facebook, LinkedIn. Scheduled or instant. You choose.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Everything you need. Nothing you don't.</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>Text to post</h3>
+                <p>Send via SMS, WhatsApp, or Telegram. No app needed.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🤖</span>
+                <h3>Auto-formatting</h3>
+                <p>We resize images, add hashtags, optimize for each platform.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⏱️</span>
+                <h3>Smart scheduling</h3>
+                <p>Post now or let AI pick the best time for engagement.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔗</span>
+                <h3>All platforms</h3>
+                <p>Twitter, Instagram, Facebook, LinkedIn. One text, everywhere.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>Simple analytics</h3>
+                <p>Just the basics: likes, shares, clicks. No PhD required.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💬</span>
+                <h3>Reply from text</h3>
+                <p>Get notifications via text. Reply directly. Stay in the flow.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2>Pricing that makes sense</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Solo</h3>
+                <div class="price">$9<span>/mo</span></div>
+                <ul>
+                    <li>✓ 30 posts/month</li>
+                    <li>✓ 3 platforms</li>
+                    <li>✓ Basic analytics</li>
+                    <li>✓ Text support</li>
+                </ul>
+                <button class="pricing-btn">Start free trial</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Business</h3>
+                <div class="price">$19<span>/mo</span></div>
+                <ul>
+                    <li>✓ Unlimited posts</li>
+                    <li>✓ All platforms</li>
+                    <li>✓ Advanced analytics</li>
+                    <li>✓ Priority support</li>
+                    <li>✓ Team access (3 users)</li>
+                </ul>
+                <button class="pricing-btn primary">Start free trial</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Agency</h3>
+                <div class="price">$49<span>/mo</span></div>
+                <ul>
+                    <li>✓ Everything in Business</li>
+                    <li>✓ White-label reports</li>
+                    <li>✓ Unlimited team users</li>
+                    <li>✓ API access</li>
+                    <li>✓ Dedicated support</li>
+                </ul>
+                <button class="pricing-btn">Start free trial</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2>Questions?</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>Do I need to install an app?</h3>
+                <p>Nope! Just text us. Works with any phone.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What if I want more control?</h3>
+                <p>Use our web dashboard for advanced scheduling, A/B testing, etc.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I cancel anytime?</h3>
+                <p>Yes. No contracts, no penalties. Cancel in one click.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is my content secure?</h3>
+                <p>Encrypted end-to-end. We never store your social media passwords.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="cta-footer">
+        <h2>Ready to simplify your social media?</h2>
+        <p>Start your free 14-day trial. No credit card required.</p>
+        <button class="cta-primary large">Get started free</button>
+        <p class="footer-note">Join 2,400+ small businesses posting smarter, not harder.</p>
+    </footer>
+
+    <script>
+        function switchTheme(theme) {
+            const root = document.documentElement;
+            const themes = {
+                current: {
+                    '--primary-color': '#9333ea',
+                    '--secondary-color': '#3b82f6',
+                    '--accent-color': '#8b5cf6',
+                    '--text-color': '#1f2937',
+                    '--bg-color': '#ffffff',
+                    '--light-bg': '#f9fafb'
+                },
+                minimal: {
+                    '--primary-color': '#0a0a0a',
+                    '--secondary-color': '#333333',
+                    '--accent-color': '#666666',
+                    '--text-color': '#0a0a0a',
+                    '--bg-color': '#ffffff',
+                    '--light-bg': '#f5f5f5'
+                },
+                sunset: {
+                    '--primary-color': '#ff6b35',
+                    '--secondary-color': '#f7931e',
+                    '--accent-color': '#c1666b',
+                    '--text-color': '#3d2e2e',
+                    '--bg-color': '#fef7f0',
+                    '--light-bg': '#fff5eb'
+                },
+                green: {
+                    '--primary-color': '#10b981',
+                    '--secondary-color': '#059669',
+                    '--accent-color': '#6ee7b7',
+                    '--text-color': '#1e293b',
+                    '--bg-color': '#fafafa',
+                    '--light-bg': '#f0fdf4'
+                },
+                dark: {
+                    '--primary-color': '#60a5fa',
+                    '--secondary-color': '#22d3ee',
+                    '--accent-color': '#a78bfa',
+                    '--text-color': '#f1f5f9',
+                    '--bg-color': '#0f172a',
+                    '--light-bg': '#1e293b'
+                }
+            };
+
+            // Apply theme colors
+            const colors = themes[theme];
+            Object.keys(colors).forEach(key => {
+                root.style.setProperty(key, colors[key]);
+            });
+
+            // Update active button
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

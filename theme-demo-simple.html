@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPost - Theme Comparison</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .theme-preview {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .theme-preview:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .theme-header {
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-align: center;
+            color: white;
+        }
+        
+        .theme-content {
+            padding: 30px;
+            min-height: 300px;
+        }
+        
+        .theme-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .theme-subtitle {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+        
+        .theme-button {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .theme-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .features {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .feature-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Theme 1: Current Purple-Blue */
+        .theme-1 .theme-header {
+            background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+        }
+        .theme-1 .theme-title {
+            background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-1 .theme-button {
+            background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
+            color: white;
+        }
+        .theme-1 .features {
+            background: linear-gradient(135deg, #f3e8ff 0%, #dbeafe 100%);
+        }
+        
+        /* Theme 2: Minimalist B&W */
+        .theme-2 .theme-header {
+            background: #0a0a0a;
+        }
+        .theme-2 .theme-title {
+            color: #0a0a0a;
+        }
+        .theme-2 .theme-subtitle {
+            color: #333;
+        }
+        .theme-2 .theme-button {
+            background: #0a0a0a;
+            color: white;
+            border: 2px solid #0a0a0a;
+        }
+        .theme-2 .features {
+            background: #f5f5f5;
+            border: 2px solid #e5e5e5;
+        }
+        
+        /* Theme 3: Warm Sunset */
+        .theme-3 .theme-header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        .theme-3 .theme-content {
+            background: #fef7f0;
+        }
+        .theme-3 .theme-title {
+            color: #ff6b35;
+        }
+        .theme-3 .theme-subtitle {
+            color: #3d2e2e;
+        }
+        .theme-3 .theme-button {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+        }
+        .theme-3 .features {
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe4d1 100%);
+        }
+        
+        /* Theme 4: Tech Green */
+        .theme-4 .theme-header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .theme-4 .theme-title {
+            color: #10b981;
+        }
+        .theme-4 .theme-subtitle {
+            color: #1e293b;
+        }
+        .theme-4 .theme-button {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        .theme-4 .features {
+            background: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%);
+        }
+        
+        /* Theme 5: Bold Dark Mode */
+        .theme-5 .theme-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .theme-5 .theme-content {
+            background: #0f172a;
+        }
+        .theme-5 .theme-title {
+            color: #60a5fa;
+        }
+        .theme-5 .theme-subtitle {
+            color: #cbd5e1;
+        }
+        .theme-5 .theme-button {
+            background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+            color: white;
+        }
+        .theme-5 .features {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+        
+        .choose-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .choose-btn:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 QuickPost Theme Options - Pick Your Favorite!</h1>
+    
+    <div class="theme-grid">
+        <!-- Theme 1: Current -->
+        <div class="theme-preview theme-1">
+            <div class="theme-header">CURRENT (Purple-Blue)</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #9333ea; border: 2px solid #9333ea;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Current Purple-Blue Theme!')">Choose This Theme</button>
+            </div>
+        </div>
+        
+        <!-- Theme 2: Minimalist -->
+        <div class="theme-preview theme-2">
+            <div class="theme-header">MINIMALIST BLACK & WHITE</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #0a0a0a;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Minimalist B&W Theme!')">Choose This Theme</button>
+            </div>
+        </div>
+        
+        <!-- Theme 3: Warm Sunset -->
+        <div class="theme-preview theme-3">
+            <div class="theme-header">WARM SUNSET</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #ff6b35; border: 2px solid #ff6b35;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Warm Sunset Theme!')">Choose This Theme</button>
+            </div>
+        </div>
+        
+        <!-- Theme 4: Tech Green -->
+        <div class="theme-preview theme-4">
+            <div class="theme-header">TECH GREEN</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #10b981; border: 2px solid #10b981;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Tech Green Theme!')">Choose This Theme</button>
+            </div>
+        </div>
+        
+        <!-- Theme 5: Dark Mode -->
+        <div class="theme-preview theme-5">
+            <div class="theme-header">BOLD DARK MODE</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Finally, social media tools built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: transparent; color: #60a5fa; border: 2px solid #60a5fa;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Bold Dark Mode Theme!')">Choose This Theme</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

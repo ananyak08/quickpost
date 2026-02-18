@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Gold Theme - Color Variations</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .theme-preview {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .theme-preview:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .theme-header {
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-align: center;
+            color: white;
+        }
+        
+        .theme-content {
+            padding: 30px;
+            min-height: 350px;
+        }
+        
+        .theme-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .theme-subtitle {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+        
+        .theme-button {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .theme-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .features {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .feature-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .color-swatch {
+            flex: 1;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Variation 1: Rose Gold + Navy Blue (Classic Elegant) */
+        .theme-1 .theme-header {
+            background: linear-gradient(135deg, #e88d8d 0%, #2c5282 100%);
+        }
+        .theme-1 .theme-content {
+            background: #fff9f9;
+        }
+        .theme-1 .theme-title {
+            background: linear-gradient(135deg, #c97676 0%, #2c5282 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-1 .theme-subtitle {
+            color: #3d4e6b;
+        }
+        .theme-1 .theme-button {
+            background: linear-gradient(135deg, #e88d8d 0%, #2c5282 100%);
+            color: white;
+        }
+        .theme-1 .features {
+            background: linear-gradient(135deg, #fff0f0 0%, #e6f1ff 100%);
+        }
+        
+        /* Variation 2: Rose Gold + Sage Green (Sophisticated Modern) */
+        .theme-2 .theme-header {
+            background: linear-gradient(135deg, #e88d8d 0%, #7a9b8e 100%);
+        }
+        .theme-2 .theme-content {
+            background: #fffbf8;
+        }
+        .theme-2 .theme-title {
+            background: linear-gradient(135deg, #c97676 0%, #7a9b8e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-2 .theme-subtitle {
+            color: #4a5a52;
+        }
+        .theme-2 .theme-button {
+            background: linear-gradient(135deg, #e88d8d 0%, #7a9b8e 100%);
+            color: white;
+        }
+        .theme-2 .features {
+            background: linear-gradient(135deg, #fff0f0 0%, #e8f3ed 100%);
+        }
+        
+        /* Variation 3: Rose Gold + Deep Purple (Luxe Bold) */
+        .theme-3 .theme-header {
+            background: linear-gradient(135deg, #e88d8d 0%, #6b46c1 100%);
+        }
+        .theme-3 .theme-content {
+            background: #fffbf9;
+        }
+        .theme-3 .theme-title {
+            background: linear-gradient(135deg, #c97676 0%, #6b46c1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-3 .theme-subtitle {
+            color: #4a3a5a;
+        }
+        .theme-3 .theme-button {
+            background: linear-gradient(135deg, #e88d8d 0%, #6b46c1 100%);
+            color: white;
+        }
+        .theme-3 .features {
+            background: linear-gradient(135deg, #fff0f0 0%, #f3ebff 100%);
+        }
+        
+        /* Variation 4: Rose Gold + Charcoal (Modern Edgy) */
+        .theme-4 .theme-header {
+            background: linear-gradient(135deg, #e88d8d 0%, #374151 100%);
+        }
+        .theme-4 .theme-content {
+            background: #fffbf9;
+        }
+        .theme-4 .theme-title {
+            background: linear-gradient(135deg, #c97676 0%, #374151 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-4 .theme-subtitle {
+            color: #4b5563;
+        }
+        .theme-4 .theme-button {
+            background: linear-gradient(135deg, #e88d8d 0%, #374151 100%);
+            color: white;
+        }
+        .theme-4 .features {
+            background: linear-gradient(135deg, #fff0f0 0%, #f3f4f6 100%);
+        }
+        
+        /* Variation 5: Rose Gold + Cream (Soft Elegant) */
+        .theme-5 .theme-header {
+            background: linear-gradient(135deg, #e88d8d 0%, #d4a574 100%);
+        }
+        .theme-5 .theme-content {
+            background: #fffbf5;
+        }
+        .theme-5 .theme-title {
+            background: linear-gradient(135deg, #c97676 0%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-5 .theme-subtitle {
+            color: #5a4a42;
+        }
+        .theme-5 .theme-button {
+            background: linear-gradient(135deg, #e88d8d 0%, #d4a574 100%);
+            color: white;
+        }
+        .theme-5 .features {
+            background: linear-gradient(135deg, #fff5eb 0%, #fef5e7 100%);
+        }
+        
+        .choose-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .choose-btn:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <h1>🌹 Rose Gold + Complementary Colors</h1>
+    <p class="subtitle">Pick your favorite color combination!</p>
+    
+    <div class="theme-grid">
+        <!-- Variation 1: Rose Gold + Navy -->
+        <div class="theme-preview theme-1">
+            <div class="theme-header">ROSE GOLD + NAVY BLUE</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #2c5282; border: 2px solid #2c5282;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #e88d8d;">Rose</div>
+                    <div class="color-swatch" style="background: #2c5282;">Navy</div>
+                    <div class="color-swatch" style="background: #fff0f0; color: #666;">Accent</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Rose Gold + Navy!')">Choose This Combo</button>
+            </div>
+        </div>
+        
+        <!-- Variation 2: Rose Gold + Sage -->
+        <div class="theme-preview theme-2">
+            <div class="theme-header">ROSE GOLD + SAGE GREEN</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #7a9b8e; border: 2px solid #7a9b8e;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #e88d8d;">Rose</div>
+                    <div class="color-swatch" style="background: #7a9b8e;">Sage</div>
+                    <div class="color-swatch" style="background: #e8f3ed; color: #666;">Accent</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Rose Gold + Sage!')">Choose This Combo</button>
+            </div>
+        </div>
+        
+        <!-- Variation 3: Rose Gold + Purple -->
+        <div class="theme-preview theme-3">
+            <div class="theme-header">ROSE GOLD + DEEP PURPLE</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #6b46c1; border: 2px solid #6b46c1;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #e88d8d;">Rose</div>
+                    <div class="color-swatch" style="background: #6b46c1;">Purple</div>
+                    <div class="color-swatch" style="background: #f3ebff; color: #666;">Accent</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Rose Gold + Purple!')">Choose This Combo</button>
+            </div>
+        </div>
+        
+        <!-- Variation 4: Rose Gold + Charcoal -->
+        <div class="theme-preview theme-4">
+            <div class="theme-header">ROSE GOLD + CHARCOAL</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #374151; border: 2px solid #374151;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #e88d8d;">Rose</div>
+                    <div class="color-swatch" style="background: #374151;">Charcoal</div>
+                    <div class="color-swatch" style="background: #f3f4f6; color: #666;">Accent</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Rose Gold + Charcoal!')">Choose This Combo</button>
+            </div>
+        </div>
+        
+        <!-- Variation 5: Rose Gold + Cream -->
+        <div class="theme-preview theme-5">
+            <div class="theme-header">ROSE GOLD + CREAM GOLD</div>
+            <div class="theme-content">
+                <div class="theme-title">Text a post. We handle the rest.</div>
+                <div class="theme-subtitle">30 seconds vs 30 features. Built for humans.</div>
+                <a href="#" class="theme-button">Try it free</a>
+                <a href="#" class="theme-button" style="background: white; color: #d4a574; border: 2px solid #d4a574;">Learn more</a>
+                <div class="features">
+                    <div class="feature-item">📱 Text to post</div>
+                    <div class="feature-item">🤖 Auto-formatting</div>
+                    <div class="feature-item">⏱️ Smart scheduling</div>
+                </div>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #e88d8d;">Rose</div>
+                    <div class="color-swatch" style="background: #d4a574;">Cream</div>
+                    <div class="color-swatch" style="background: #fef5e7; color: #666;">Accent</div>
+                </div>
+                <button class="choose-btn" onclick="alert('You chose: Rose Gold + Cream!')">Choose This Combo</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
